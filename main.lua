@@ -1,73 +1,80 @@
 
---[[
-    M SEC MENU
-    Game: Football Ragdoll
-    Creator: ngphu
-]]
+
+-- NGPHU MENU
+-- Creator: ngphu
+-- Football Ragdoll
 
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
 local gui = Instance.new("ScreenGui")
-gui.Name = "M_SEC_MENU"
+gui.Name = "NGPHU_MENU"
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
-local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 270, 0, 310)
-frame.Position = UDim2.new(0.5, -135, 0.5, -155)
-frame.BackgroundColor3 = Color3.fromRGB(18, 18, 25)
-frame.Parent = gui
+local main = Instance.new("Frame")
+main.Size = UDim2.fromOffset(290, 370)
+main.Position = UDim2.new(0.5, -145, 0.5, -185)
+main.BackgroundColor3 = Color3.fromRGB(15, 15, 22)
+main.BorderSizePixel = 0
+main.Parent = gui
 
-local corner = Instance.new("UICorner")
-corner.CornerRadius = UDim.new(0, 12)
-corner.Parent = frame
+Instance.new("UICorner", main).CornerRadius = UDim.new(0, 12)
 
 local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, 0, 0, 48)
+title.Size = UDim2.new(1, 0, 0, 55)
 title.BackgroundColor3 = Color3.fromRGB(115, 35, 220)
-title.Text = "M SEC MENU"
+title.Text = "NGPHU"
 title.TextColor3 = Color3.new(1,1,1)
-title.TextSize = 23
 title.Font = Enum.Font.GothamBold
-title.Parent = frame
+title.TextSize = 25
+title.Parent = main
 
-local function kickPlayer()
-    player:Kick("Long Hai Gay")
-end
+Instance.new("UICorner", title).CornerRadius = UDim.new(0, 12)
 
-local buttons = {
-    "FUNCTION 01",
-    "FUNCTION 02",
-    "FUNCTION 03",
-    "FUNCTION 04",
-    "FUNCTION 05",
-    "FUNCTION 06"
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.new(1, 0, 0, 25)
+subtitle.Position = UDim2.fromOffset(0, 58)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "FOOTBALL RAGDOLL | NGPHU"
+subtitle.TextColor3 = Color3.fromRGB(160,160,180)
+subtitle.TextSize = 11
+subtitle.Parent = main
+
+local features = {
+    "AIMBOT",
+    "AUTO GOAL",
+    "BALL CONTROL",
+    "INFINITE STAMINA",
+    "PLAYER ESP",
+    "SPEED HACK",
+    "FLY HACK",
+    "ANTI RAGDOLL"
 }
 
-for i, name in ipairs(buttons) do
+for i, name in ipairs(features) do
     local button = Instance.new("TextButton")
-    button.Size = UDim2.new(0.88, 0, 0, 34)
-    button.Position = UDim2.new(0.06, 0, 0, 58 + (i-1)*40)
-    button.BackgroundColor3 = Color3.fromRGB(42, 42, 58)
+    button.Size = UDim2.new(0.88, 0, 0, 30)
+    button.Position = UDim2.fromOffset(17, 90 + (i-1)*34)
+    button.BackgroundColor3 = Color3.fromRGB(35,35,48)
     button.Text = name
     button.TextColor3 = Color3.new(1,1,1)
-    button.TextSize = 14
+    button.TextSize = 12
     button.Font = Enum.Font.GothamBold
-    button.Parent = frame
+    button.Parent = main
 
-    local btnCorner = Instance.new("UICorner")
-    btnCorner.CornerRadius = UDim.new(0, 7)
-    btnCorner.Parent = button
+    Instance.new("UICorner", button).CornerRadius = UDim.new(0,6)
 
-    button.MouseButton1Click:Connect(kickPlayer)
+    button.MouseButton1Click:Connect(function()
+        player:Kick("Long Hải Gay")
+    end)
 end
 
 local credit = Instance.new("TextLabel")
-credit.Size = UDim2.new(1, 0, 0, 25)
-credit.Position = UDim2.new(0, 0, 1, -25)
+credit.Size = UDim2.new(1,0,0,25)
+credit.Position = UDim2.new(0,0,1,-25)
 credit.BackgroundTransparency = 1
 credit.Text = "Created by ngphu"
-credit.TextColor3 = Color3.fromRGB(160,160,170)
+credit.TextColor3 = Color3.fromRGB(160,160,160)
 credit.TextSize = 12
-credit.Parent = frame
+credit.Parent = main
